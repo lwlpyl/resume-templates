@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 陈小艺</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --accent: #7c3aed;
+            --accent2: #06b6d4;
+            --accent3: #f59e0b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --tag-purple: #f3e8ff;
+            --tag-cyan: #cffafe;
+            --tag-amber: #fef3c7;
+            --gradient: linear-gradient(135deg, #7c3aed 0%, #06b6d4 50%, #f59e0b 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Space Grotesk', 'Noto Sans SC', -apple-system, sans-serif;
+            background: #f1f5f9;
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .resume {
+            width: 100%;
+            max-width: 780px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 100%);
+            color: #fff;
+            padding: 44px 48px 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -40px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(6, 182, 212, 0.15);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: 60px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(245, 158, 11, 0.12);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .hero .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero .role {
+            font-size: 14px;
+            color: #c4b5fd;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .hero .tagline {
+            font-size: 12px;
+            color: #a5b4fc;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .hero .contact-strip {
+            width: 100%;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .hero .contact-strip span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Content */
+        .content {
+            padding: 32px 48px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .section-title .emoji {
+            font-size: 22px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            min-width: 20px;
+        }
+
+        /* Skill Bars */
+        .skill-bars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 24px;
+        }
+
+        .skill-bar-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .skill-bar-item .skill-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .skill-bar-item .bar-track {
+            height: 6px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-bar-item .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: var(--gradient);
+            transition: width 0.6s ease;
+        }
+
+        /* Experience Cards */
+        .exp-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--accent);
+            transition: transform 0.2s;
+        }
+
+        .exp-card:nth-child(2) { border-left-color: var(--accent2); }
+        .exp-card:nth-child(3) { border-left-color: var(--accent3); }
+
+        .exp-card:hover {
+            transform: translateX(4px);
+        }
+
+        .exp-card .exp-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .exp-card .company {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .exp-card .date {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .exp-card .role {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .exp-card .desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .exp-card .desc li {
+            margin-bottom: 2px;
+            position: relative;
+            padding-left: 14px;
+            list-style: none;
+        }
+
+        .exp-card .desc li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            font-size: 10px;
+            color: var(--accent);
+        }
+
+        /* Tags */
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .tag.purple { background: var(--tag-purple); color: #6b21a8; }
+        .tag.cyan { background: var(--tag-cyan); color: #0e7490; }
+        .tag.amber { background: var(--tag-amber); color: #b45309; }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .resume { box-shadow: none; border-radius: 0; max-width: 100%; }
+            .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .exp-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 32px 24px 28px; }
+            .content { padding: 24px; }
+            .skill-bars { grid-template-columns: 1fr; }
+            .hero .contact-strip { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <!-- Hero -->
+        <header class="hero">
+            <div class="hero-content">
+                <div class="avatar">陈</div>
+                <div>
+                    <h1>陈小艺</h1>
+                    <div class="role">全栈开发 &middot; UI 设计师</div>
+                    <div class="tagline">「让每一行代码都有温度」</div>
+                </div>
+            </div>
+            <div class="contact-strip">
+                <span>📧 chenxiaoyi@email.com</span>
+                <span>📱 186-0000-9012</span>
+                <span>📍 南京</span>
+                <span>🌐 dribbble.com/xiaoyi</span>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+
+            <!-- 关于我 -->
+            <section>
+                <div class="section-title"><span class="emoji">👋</span>关于我</div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+                    热爱技术与设计的全栈开发者，3 年前端开发经验，兼具 UI 设计能力。
+                    追求极致的用户体验，相信好的产品是科学与艺术的结合。
+                    擅长从 0 到 1 搭建项目，享受创作过程。
+                </p>
+            </section>
+
+            <!-- 技能雷达 -->
+            <section>
+                <div class="section-title"><span class="emoji">⚡</span>技能</div>
+                <div class="skill-bars">
+                    <div class="skill-bar-item">
+                        <span class="skill-name">React / TypeScript</span>
+                        <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <span class="skill-name">Node.js / Express</span>
+                        <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <span class="skill-name">UI / Figma</span>
+                        <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <span class="skill-name">Vue.js / Nuxt</span>
+                        <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+                    </div>
+                </div>
+
+                <div class="tag-row" style="margin-top:14px;">
+                    <span class="tag purple">React</span>
+                    <span class="tag purple">TypeScript</span>
+                    <span class="tag purple">Next.js</span>
+                    <span class="tag cyan">Node.js</span>
+                    <span class="tag cyan">MongoDB</span>
+                    <span class="tag amber">Figma</span>
+                    <span class="tag amber">TailwindCSS</span>
+                    <span class="tag purple">Git</span>
+                    <span class="tag cyan">Docker</span>
+                </div>
+            </section>
+
+            <!-- 工作经历 -->
+            <section>
+                <div class="section-title"><span class="emoji">💼</span>工作经历</div>
+
+                <div class="exp-card">
+                    <div class="exp-top">
+                        <span class="company">奇妙互娱 · 前端负责人</span>
+                        <span class="date">2024.01 - 至今</span>
+                    </div>
+                    <div class="role">React · Next.js · TypeScript</div>
+                    <ul class="desc">
+                        <li>从零搭建公司 SaaS 产品前端架构，支撑 5 万+ 用户</li>
+                        <li>设计统一组件库和设计系统，开发效率提升 60%</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-top">
+                        <span class="company">星光科技 · 全栈开发</span>
+                        <span class="date">2023.03 - 2023.12</span>
+                    </div>
+                    <div class="role">Vue.js · Node.js · PostgreSQL</div>
+                    <ul class="desc">
+                        <li>负责电商后台管理系统前后端全栈开发</li>
+                        <li>实现商品管理、订单追踪、数据看板等核心功能</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-top">
+                        <span class="company">创想工作室 · 前端实习生</span>
+                        <span class="date">2022.09 - 2023.02</span>
+                    </div>
+                    <div class="role">HTML/CSS · JavaScript · WordPress</div>
+                    <ul class="desc">
+                        <li>独立完成 8 个客户网站的前端页面开发与上线</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 项目 -->
+            <section>
+                <div class="section-title"><span class="emoji">🚀</span>项目作品</div>
+
+                <div class="exp-card" style="border-left-color: var(--accent);">
+                    <div class="exp-top">
+                        <span class="company">PixelBoard — 在线协作白板</span>
+                    </div>
+                    <div class="role">React · Canvas API · WebSocket</div>
+                    <div class="desc" style="padding-left:0;">
+                        开源项目，支持多人实时绘图的在线白板工具。GitHub 800+ Stars。
+                    </div>
+                </div>
+
+                <div class="exp-card" style="border-left-color: var(--accent2);">
+                    <div class="exp-top">
+                        <span class="company">DesignToCode — 设计稿转代码</span>
+                    </div>
+                    <div class="role">Figma Plugin · TypeScript · React</div>
+                    <div class="desc" style="padding-left:0;">
+                        Figma 插件，一键将设计稿转换为 React 代码，服务 2000+ 设计师。
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Animate skill bars on load -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fills = document.querySelectorAll('.bar-fill');
+            fills.forEach(fill => {
+                const w = fill.style.width;
+                fill.style.width = '0';
+                setTimeout(() => { fill.style.width = w; }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

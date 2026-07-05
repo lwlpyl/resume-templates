@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简历模板展示 - 闲鱼精选</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --text-light: #64748b;
+            --accent: #2563eb;
+            --card-bg: #fff;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            transition: box-shadow 0.2s, transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .card-preview {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-preview.business {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #2563eb 50%, #1e40af 100%);
+        }
+
+        .card-preview.traditional {
+            background: linear-gradient(135deg, #fafaf9 0%, #e7e5e4 50%, #92400e 50%, #78350f 100%);
+        }
+
+        .card-preview.creative {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #06b6d4 100%);
+        }
+
+        .card-info {
+            padding: 20px 24px;
+        }
+
+        .card-info h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .card-info .tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .card-info .tag.business { background: #eff6ff; color: #2563eb; }
+        .card-info .tag.traditional { background: #fef3c7; color: #92400e; }
+        .card-info .tag.creative { background: #f3e8ff; color: #7c3aed; }
+
+        .card-info p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .card-info .price {
+            margin-top: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #dc2626;
+        }
+
+        .card-info .price .original {
+            font-size: 13px;
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-weight: 400;
+            margin-left: 8px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 精选简历模板</h1>
+            <p>三套风格，覆盖不同求职场景 · 纯 HTML 一键部署</p>
+        </header>
+
+        <div class="cards">
+            <a href="resume-business.html" class="card" target="_blank">
+                <div class="card-preview business">💼</div>
+                <div class="card-info">
+                    <span class="tag business">极简商务风</span>
+                    <h3>投互联网/科技公司</h3>
+                    <p>深蓝侧边栏 + 白色主区域，信息层次分明，极简专业</p>
+                    <div class="price">¥88 <span class="original">¥128</span></div>
+                </div>
+            </a>
+
+            <a href="resume-traditional.html" class="card" target="_blank">
+                <div class="card-preview traditional">🏛️</div>
+                <div class="card-info">
+                    <span class="tag traditional">稳重传统风</span>
+                    <h3>投国企/银行/事业单位</h3>
+                    <p>居中对称布局，棕色点缀，庄重大气，适印适看</p>
+                    <div class="price">¥88 <span class="original">¥128</span></div>
+                </div>
+            </a>
+
+            <a href="resume-creative.html" class="card" target="_blank">
+                <div class="card-preview creative">🎨</div>
+                <div class="card-info">
+                    <span class="tag creative">创意个性风</span>
+                    <h3>投设计/新媒体/创业公司</h3>
+                    <p>渐变色彩 + 技能进度条 + 悬停动效，视觉冲击力强</p>
+                    <div class="price">¥88 <span class="original">¥128</span></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 李明辉</title>
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --card: #ffffff;
+            --text: #1c1917;
+            --text-mid: #44403c;
+            --text-light: #78716c;
+            --accent: #92400e;
+            --line: #d6d3d1;
+            --tag-bg: #f5f5f4;
+            --tag-border: #e7e5e4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+            background: #e7e5e4;
+            color: var(--text);
+            line-height: 1.8;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .resume {
+            width: 100%;
+            max-width: 750px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 50px 56px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding-bottom: 28px;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 6px;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 14px;
+        }
+
+        .header .contact-row {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--text-mid);
+        }
+
+        .header .contact-row span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent);
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Two-column info grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 20px;
+            font-size: 13px;
+            color: var(--text-mid);
+            line-height: 2;
+        }
+
+        .info-grid .label {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        /* Timeline items */
+        .timeline-item {
+            margin-bottom: 14px;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2px;
+        }
+
+        .timeline-header .title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .timeline-header .date {
+            font-size: 12px;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        .timeline-header .org {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .timeline-desc {
+            font-size: 13px;
+            color: var(--text-mid);
+            padding-left: 0;
+            list-style: none;
+            margin-top: 2px;
+        }
+
+        .timeline-desc li {
+            margin-bottom: 2px;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .timeline-desc li::before {
+            content: '·';
+            position: absolute;
+            left: 2px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* Cert / Skill items */
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .cert-list span {
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            padding: 2px 12px;
+            border-radius: 2px;
+            color: var(--text-mid);
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .resume {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .resume {
+                padding: 28px 20px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .header .contact-row {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <!-- Header -->
+        <header class="header">
+            <h1>李 明 辉</h1>
+            <div class="subtitle">前端开发工程师</div>
+            <div class="contact-row">
+                <span>📧 liminghui@email.com</span>
+                <span>📱 139-0000-5678</span>
+                <span>📍 南京市建邺区</span>
+            </div>
+        </header>
+
+        <!-- 基本信息 -->
+        <section class="section">
+            <div class="section-title">基本信息</div>
+            <div class="info-grid">
+                <div><span class="label">性 别：</span>男</div>
+                <div><span class="label">出生年月：</span>1998 年 6 月</div>
+                <div><span class="label">学 历：</span>本科</div>
+                <div><span class="label">政治面貌：</span>中共党员</div>
+                <div><span class="label">工作经验：</span>4 年</div>
+                <div><span class="label">求职意向：</span>前端开发</div>
+            </div>
+        </section>
+
+        <!-- 专业技能 -->
+        <section class="section">
+            <div class="section-title">专业技能</div>
+            <ul class="timeline-desc">
+                <li>熟练掌握 HTML、CSS、JavaScript，能够编写语义化、标准化的前端代码</li>
+                <li>熟练使用 React 框架及 Ant Design 组件库，具备中后台系统开发经验</li>
+                <li>熟悉 Node.js 后端开发，具备全栈项目能力</li>
+                <li>掌握 Git 版本控制，具备良好的团队协作开发习惯</li>
+                <li>了解 Vue.js 框架，有实际项目经验</li>
+            </ul>
+        </section>
+
+        <!-- 工作经历 -->
+        <section class="section">
+            <div class="section-title">工作经历</div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="title">南京数科信息技术有限公司</span>
+                    <span class="date">2023.03 - 至今</span>
+                </div>
+                <div class="timeline-header">
+                    <span class="org">前端开发主管</span>
+                </div>
+                <ul class="timeline-desc">
+                    <li>负责公司核心产品的前端架构设计与技术选型</li>
+                    <li>带领 5 人前端团队完成政务管理系统开发，项目通过等保三级认证</li>
+                    <li>建立前端代码规范与 Code Review 流程，团队代码质量显著提升</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="title">江苏中软软件有限公司</span>
+                    <span class="date">2022.07 - 2023.02</span>
+                </div>
+                <div class="timeline-header">
+                    <span class="org">前端开发工程师</span>
+                </div>
+                <ul class="timeline-desc">
+                    <li>参与某银行内部管理系统前端开发，使用 React + Ant Design 技术栈</li>
+                    <li>独立完成报表模块的数据可视化大屏，使用 ECharts 实现多维数据展示</li>
+                    <li>协助后端进行接口联调，保障项目按期交付</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 项目经验 -->
+        <section class="section">
+            <div class="section-title">项目经验</div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="title">智慧政务管理系统</span>
+                    <span class="date">2023.03 - 2024.06</span>
+                </div>
+                <ul class="timeline-desc">
+                    <li>基于 React + Ant Design Pro 搭建，覆盖审批流、公文管理、会议管理 6 大模块</li>
+                    <li>设计 RBAC 权限模型，实现细粒度的菜单和数据权限控制</li>
+                    <li>结合 Webpack 优化，打包体积减少 40%，首屏加载速度提升 50%</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="title">某银行信贷审批系统</span>
+                    <span class="date">2022.08 - 2023.01</span>
+                </div>
+                <ul class="timeline-desc">
+                    <li>负责前端 5 个核心页面的开发，对接 20+ RESTful 接口</li>
+                    <li>实现表单动态校验与复杂业务逻辑的前端处理</li>
+                    <li>编写单元测试，保证核心业务流程覆盖率达到 85%</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 教育背景 -->
+        <section class="section">
+            <div class="section-title">教育背景</div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="title">南京邮电大学</span>
+                    <span class="date">2018.09 - 2022.06</span>
+                </div>
+                <div class="timeline-header">
+                    <span class="org">计算机科学与技术 · 本科</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 证书与荣誉 -->
+        <section class="section" style="margin-bottom:0;">
+            <div class="section-title">证书与荣誉</div>
+            <div class="cert-list">
+                <span>软考中级软件设计师</span>
+                <span>CET-6 英语六级</span>
+                <span>校级优秀毕业生</span>
+                <span>校一等奖学金(2次)</span>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 张明远</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #555;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --border: #e5e7eb;
+            --tag-bg: #f3f4f6;
+            --radius: 8px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f0f2f5;
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .resume {
+            width: 100%;
+            max-width: 800px;
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+        }
+
+        /* ====== Sidebar ====== */
+        .sidebar {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 36px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .sidebar .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+        }
+
+        .sidebar h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .sidebar .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 400;
+            margin-top: 6px;
+        }
+
+        .sidebar .section-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #64748b;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .sidebar .info-item {
+            font-size: 13px;
+            line-height: 1.8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cbd5e1;
+        }
+
+        .sidebar .info-item .icon {
+            width: 16px;
+            text-align: center;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .sidebar .skill-group {
+            margin-bottom: 14px;
+        }
+
+        .sidebar .skill-label {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+
+        .sidebar .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .sidebar .skill-tag {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            color: #cbd5e1;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ====== Main Content ====== */
+        .main {
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .main .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .main .section-title .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Experience Item */
+        .exp-item {
+            margin-bottom: 18px;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .exp-header .company {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .exp-header .date {
+            font-size: 12px;
+            color: #888;
+            white-space: nowrap;
+        }
+
+        .exp-header .role {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .exp-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .exp-desc li {
+            margin-bottom: 3px;
+            position: relative;
+            padding-left: 16px;
+            list-style: none;
+        }
+
+        .exp-desc li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.5;
+        }
+
+        /* Project Item */
+        .project-item {
+            background: var(--accent-light);
+            border: 1px solid #dbeafe;
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-item .project-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .project-item .project-tech {
+            font-size: 11px;
+            color: var(--accent);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .project-item .project-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Print */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+
+            .resume {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .sidebar {
+                background: #1e293b !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .skill-tag, .project-item {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 680px) {
+            .resume {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                text-align: center;
+                align-items: center;
+                padding: 28px 20px;
+            }
+
+            .sidebar .info-item {
+                justify-content: center;
+            }
+
+            .sidebar .skill-tags {
+                justify-content: center;
+            }
+
+            .main {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="avatar">张</div>
+            <div>
+                <h1>张明远</h1>
+                <div class="subtitle">高级前端开发工程师</div>
+            </div>
+
+            <div>
+                <div class="section-title">联系方式</div>
+                <div class="info-item"><span class="icon">📧</span> zhangmy@email.com</div>
+                <div class="info-item"><span class="icon">📱</span> 138-0000-1234</div>
+                <div class="info-item"><span class="icon">📍</span> 南京市建邺区</div>
+                <div class="info-item"><span class="icon">🔗</span> github.com/zhangmy</div>
+            </div>
+
+            <div>
+                <div class="section-title">专业技能</div>
+                <div class="skill-group">
+                    <div class="skill-label">前端框架</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Vue</span>
+                        <span class="skill-tag">TypeScript</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-label">UI 框架</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Ant Design</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-label">后端 & 工具</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-title">语言能力</div>
+                <div class="info-item">CET-6 · 读写流利</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <!-- 个人简介 -->
+            <section>
+                <div class="section-title"><span class="dot"></span>个人简介</div>
+                <p style="font-size:13px;color:var(--text-light);line-height:1.8;">
+                    5 年前端开发经验，主导过多个从 0 到 1 的 B 端产品搭建。擅长 React 生态，
+                    对前端工程化、性能优化有深入实践。具备良好的跨部门沟通能力和团队协作精神，
+                    注重代码质量和用户体验。
+                </p>
+            </section>
+
+            <!-- 工作经历 -->
+            <section>
+                <div class="section-title"><span class="dot"></span>工作经历</div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="company">字节跳动</span>
+                        <span class="date">2022.03 - 至今</span>
+                    </div>
+                    <div class="exp-header">
+                        <span class="role">高级前端开发工程师</span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>负责飞书文档核心编辑器模块开发，使用 React + MobX 架构</li>
+                        <li>主导协同编辑性能优化，将首屏加载时间从 2.8s 降低至 0.9s</li>
+                        <li>搭建组件库文档站点，服务团队 50+ 开发者</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="company">阿里巴巴</span>
+                        <span class="date">2020.06 - 2022.02</span>
+                    </div>
+                    <div class="exp-header">
+                        <span class="role">前端开发工程师</span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>参与淘宝商家后台系统重构，从 jQuery 迁移至 React 技术栈</li>
+                        <li>设计并实现通用的权限管理方案，覆盖 10+ 业务模块</li>
+                        <li>输出技术文档 20+ 篇，推动团队知识沉淀</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 项目经验 -->
+            <section>
+                <div class="section-title"><span class="dot"></span>项目经验</div>
+
+                <div class="project-item">
+                    <div class="project-name">协同文档编辑器</div>
+                    <div class="project-tech">React · TypeScript · MobX · WebSocket</div>
+                    <div class="project-desc">
+                        支持多人实时协同编辑的富文本编辑器。实现了 OT 算法冲突解决、
+                        光标同步、版本回溯等核心能力，支撑日均 10 万+ 活跃用户。
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-name">商家后台管理系统</div>
+                    <div class="project-tech">React · Ant Design · Node.js · MySQL</div>
+                    <div class="project-desc">
+                        为淘宝商家提供商品管理、订单处理、数据分析的一站式平台。
+                        采用微前端架构实现模块解耦，支撑 500+ 页面平稳运行。
+                    </div>
+                </div>
+            </section>
+
+            <!-- 教育背景 -->
+            <section>
+                <div class="section-title"><span class="dot"></span>教育背景</div>
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="company">南京大学</span>
+                        <span class="date">2016.09 - 2020.06</span>
+                    </div>
+                    <div class="exp-header">
+                        <span class="role">软件工程 · 本科</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>
